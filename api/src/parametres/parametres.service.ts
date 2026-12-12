@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DATABASE, type Database } from '../db/database.module.js';
 import { parametres } from '../db/schema.js';
@@ -61,14 +66,21 @@ export class ParametresService {
   async modifier(
     critere: string,
     modification: ModificationParametre,
-  ): Promise<void> {
+  ): Promise<Parametres> {
+    const demandees = Object.fromEntries(
+      Object.entries(modification).filter(([, valeur]) => valeur !== undefined),
+    );
+    if (Object.keys(demandees).length === 0) {
+      throw new BadRequestException('Aucune modification demandée');
+    }
     const modifiees = await this.db
       .update(parametres)
-      .set(modification)
+      .set(demandees)
       .where(eq(parametres.critere, critere))
       .returning();
     if (modifiees.length === 0) {
       throw new NotFoundException(`Paramètre inconnu : ${critere}`);
     }
+    return this.charger();
   }
 }

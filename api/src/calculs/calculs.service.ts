@@ -42,12 +42,17 @@ export class CalculsService {
     return calcul;
   }
 
-  async rejouer(id: number): Promise<Resultat> {
+  async trouver(id: number): Promise<Calcul> {
     const [calcul] = await this.db
       .select()
       .from(calculs)
       .where(eq(calculs.id, id));
     if (!calcul) throw new NotFoundException(`Calcul inconnu : ${id}`);
+    return calcul;
+  }
+
+  async rejouer(id: number): Promise<Resultat> {
+    const calcul = await this.trouver(id);
     return calculerScore(calcul.entrees, calcul.parametres);
   }
 }

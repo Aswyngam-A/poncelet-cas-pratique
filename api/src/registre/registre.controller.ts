@@ -6,11 +6,19 @@ import {
   Query,
   ServiceUnavailableException,
 } from '@nestjs/common';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import { donneesRegistre, type DonneesRegistre } from './donnees-registre.js';
 
+@ApiTags('registre')
 @Controller('registre')
 export class RegistreController {
   @Get(':siren')
+  @ApiOperation({
+    summary: 'Registre fictif : effectif et résultat net',
+    description:
+      'Répond 503 avec ?panne=true ou au hasard selon REGISTRE_TAUX_PANNE ; 404 si le SIREN est inconnu.',
+  })
+  @ApiQuery({ name: 'panne', required: false })
   chercher(
     @Param('siren') siren: string,
     @Query('panne') panne?: string,
