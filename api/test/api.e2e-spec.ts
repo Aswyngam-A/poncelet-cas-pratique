@@ -1,3 +1,4 @@
+import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
@@ -24,7 +25,7 @@ describe('API : liste, détail, paramètres, rejeu, Swagger (e2e)', () => {
     app = moduleFixture.createNestApplication();
     configurerSwagger(app);
     await app.listen(0);
-    const { port } = app.getHttpServer().address() as AddressInfo;
+    const { port } = (app.getHttpServer() as Server).address() as AddressInfo;
     process.env.REGISTRE_URL = `http://127.0.0.1:${port}`;
   });
 
@@ -84,7 +85,7 @@ describe('API : liste, détail, paramètres, rejeu, Swagger (e2e)', () => {
       expect(gamma(avant)).toMatchObject({ score: 25 });
       await http().post('/cibles/333333333/recalculer').set(horus).expect(201);
       const apres = (await http().get('/cibles').set(horus)).body;
-      expect((gamma(apres) as { score: number }).score).toBeCloseTo((25 / 175) * 100);
+      expect((gamma(apres) as unknown as { score: number }).score).toBeCloseTo((25 / 175) * 100);
     });
   });
 
@@ -179,7 +180,7 @@ describe('API : liste, détail, paramètres, rejeu, Swagger (e2e)', () => {
   });
 
   describe('GET /calculs/:id/rejouer', () => {
-    const premierCalcul = async (siren: string, entete: object) => {
+    const premierCalcul = async (siren: string, entete: Record<string, string>) => {
       const { body } = await http().post(`/cibles/${siren}/recalculer`).set(entete);
       return body as { id: number; resultat: unknown };
     };

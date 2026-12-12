@@ -26,7 +26,7 @@ describe('Registre et enrichissement (e2e)', () => {
       .compile();
     app = moduleFixture.createNestApplication();
     await app.listen(0);
-    const { port } = app.getHttpServer().address() as AddressInfo;
+    const { port } = (app.getHttpServer() as Server).address() as AddressInfo;
     process.env.REGISTRE_URL = `http://127.0.0.1:${port}`;
   });
 
