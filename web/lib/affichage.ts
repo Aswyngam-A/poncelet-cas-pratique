@@ -54,3 +54,10 @@ export const formaterValeur = (
   const montant = critere === 'chiffre_affaires' || critere === 'resultat_net';
   return montant ? `${nombre} €` : nombre;
 };
+
+export const messageEnrichissement = (
+  statutRegistre: 'non_tente' | 'ok' | 'indisponible',
+): string =>
+  statutRegistre === 'indisponible'
+    ? 'Registre injoignable : enrichissement impossible pour le moment.'
+    : 'Enrichissement terminé.';

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { TableauCibles } from '@/components/TableauCibles';
 import { Volet } from '@/components/Volet';
+import { messageEnrichissement } from '@/lib/affichage';
 import {
   detaillerCible,
   enrichirCible,
@@ -67,13 +68,13 @@ export default function Page() {
     setSiren(nouveauSiren);
   };
 
-  const agir = async (action: typeof enrichirCible, succes: string) => {
+  const agir = async (action: () => Promise<string>) => {
     if (!siren) return;
     setOccupe(true);
     try {
-      await action(utilisateur, siren);
+      const messageSucces = await action();
       setRechargement((n) => n + 1);
-      setMessage(succes);
+      setMessage(messageSucces);
     } catch (e) {
       setMessage(e instanceof Error ? e.message : 'Erreur inconnue');
     } finally {
@@ -108,8 +109,18 @@ export default function Page() {
             detail={detail}
             occupe={occupe}
             message={message}
-            surEnrichir={() => agir(enrichirCible, 'Enrichissement terminé.')}
-            surRecalculer={() => agir(recalculerCible, 'Nouveau calcul enregistré.')}
+            surEnrichir={() =>
+              agir(async () => {
+                const detailEnrichi = await enrichirCible(utilisateur, siren);
+                return messageEnrichissement(detailEnrichi.statutRegistre);
+              })
+            }
+            surRecalculer={() =>
+              agir(async () => {
+                await recalculerCible(utilisateur, siren);
+                return 'Nouveau calcul enregistré.';
+              })
+            }
             surFermer={() => {
               setSiren(null);
               setDetail(null);

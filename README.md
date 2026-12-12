@@ -113,6 +113,7 @@ Les poids, les seuils et les deux seuils de fiabilité sont dans la table `param
 - Les jetons sont fixes et écrits dans le code, y compris dans le front.
 - Un SIREN inexistant répond 404 et celui d'une autre entité 403, donc on peut savoir qu'un SIREN existe.
 - Pour `chiffre_affaires`, `naf` et `region`, seule l'origine (CSV) est connue, pas la date.
+- Le front est vérifié à la main (liste, volet, enrichissement, panne du registre) et par des tests unitaires de ses fonctions d'affichage ; il n'y a pas de tests de composants ni de tests de bout en bout du navigateur.
 
 ## Ce que je ferais avec plus de temps
 

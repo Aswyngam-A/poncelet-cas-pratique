@@ -27,7 +27,7 @@ export const detaillerCible = (utilisateur: Utilisateur, siren: string) =>
   appeler<DetailCible>(utilisateur, `/cibles/${siren}`);
 
 export const enrichirCible = (utilisateur: Utilisateur, siren: string) =>
-  appeler<unknown>(utilisateur, `/cibles/${siren}/enrichir`, 'POST');
+  appeler<DetailCible>(utilisateur, `/cibles/${siren}/enrichir`, 'POST');
 
 export const recalculerCible = (utilisateur: Utilisateur, siren: string) =>
   appeler<unknown>(utilisateur, `/cibles/${siren}/recalculer`, 'POST');

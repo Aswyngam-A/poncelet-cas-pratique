@@ -6,6 +6,7 @@ import {
   libelleFiabilite,
   libelleOrigine,
   libelleStatut,
+  messageEnrichissement,
   texteFourchette,
 } from './affichage';
 
@@ -85,5 +86,17 @@ describe('formaterValeur', () => {
     expect(formaterValeur('effectif', 12)).toBe('12');
     expect(formaterValeur('naf', '6201Z')).toBe('6201Z');
     expect(formaterValeur('region', 'Grand Est')).toBe('Grand Est');
+  });
+});
+
+describe('messageEnrichissement', () => {
+  it('registre disponible : enrichissement terminé', () => {
+    expect(messageEnrichissement('ok')).toBe('Enrichissement terminé.');
+  });
+
+  it('registre indisponible : le dit clairement', () => {
+    expect(messageEnrichissement('indisponible')).toBe(
+      'Registre injoignable : enrichissement impossible pour le moment.',
+    );
   });
 });
