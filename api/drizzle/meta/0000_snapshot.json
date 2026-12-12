@@ -1,0 +1,230 @@
+{
+  "id": "3ea4f62a-5a42-4c2c-9130-cb108b8cdf23",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.calculs": {
+      "name": "calculs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "siren": {
+          "name": "siren",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "entrees": {
+          "name": "entrees",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parametres": {
+          "name": "parametres",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "resultat": {
+          "name": "resultat",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "calculs_siren_cibles_siren_fk": {
+          "name": "calculs_siren_cibles_siren_fk",
+          "tableFrom": "calculs",
+          "tableTo": "cibles",
+          "columnsFrom": [
+            "siren"
+          ],
+          "columnsTo": [
+            "siren"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cibles": {
+      "name": "cibles",
+      "schema": "",
+      "columns": {
+        "siren": {
+          "name": "siren",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nom": {
+          "name": "nom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entite": {
+          "name": "entite",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chiffre_affaires": {
+          "name": "chiffre_affaires",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "effectif": {
+          "name": "effectif",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "naf": {
+          "name": "naf",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "region": {
+          "name": "region",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resultat_net": {
+          "name": "resultat_net",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "effectif_origine": {
+          "name": "effectif_origine",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "effectif_date": {
+          "name": "effectif_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resultat_net_origine": {
+          "name": "resultat_net_origine",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "resultat_net_date": {
+          "name": "resultat_net_date",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statut_registre": {
+          "name": "statut_registre",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'non_tente'"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.parametres": {
+      "name": "parametres",
+      "schema": "",
+      "columns": {
+        "critere": {
+          "name": "critere",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "poids": {
+          "name": "poids",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "min": {
+          "name": "min",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "max": {
+          "name": "max",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "min_exclusif": {
+          "name": "min_exclusif",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prefixes": {
+          "name": "prefixes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valeur": {
+          "name": "valeur",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -9,6 +9,14 @@ import type {
   Statut,
 } from './scoring.types.js';
 
+const ordreDesCriteres: Critere[] = [
+  'chiffre_affaires',
+  'effectif',
+  'naf',
+  'region',
+  'resultat_net',
+];
+
 const criteresRemplisParLeRegistre: Critere[] = ['effectif', 'resultat_net'];
 
 const valeurDuCritere = (
@@ -85,8 +93,7 @@ export const calculerScore = (
   entrees: Entrees,
   parametres: Parametres,
 ): Resultat => {
-  const noms = Object.keys(parametres.criteres) as Critere[];
-  const criteres: ResultatCritere[] = noms.map((critere) => ({
+  const criteres: ResultatCritere[] = ordreDesCriteres.map((critere) => ({
     critere,
     statut: statutDuCritere(critere, entrees, parametres.criteres[critere]),
     poids: parametres.criteres[critere].poids,

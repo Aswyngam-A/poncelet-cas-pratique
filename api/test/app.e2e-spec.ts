@@ -3,6 +3,8 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
+import { DATABASE } from './../src/db/database.module.js';
+import { creerBaseDeTest } from './../src/test-utils/base-de-test.js';
 
 describe('Health (e2e)', () => {
   let app: INestApplication<App>;
@@ -10,7 +12,10 @@ describe('Health (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(DATABASE)
+      .useValue(await creerBaseDeTest())
+      .compile();
     app = moduleFixture.createNestApplication();
     await app.init();
   });

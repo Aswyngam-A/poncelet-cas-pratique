@@ -1,6 +1,6 @@
 import { calculerScore, trierParScore } from './scoring.js';
 import { parametresParDefaut } from './parametres-par-defaut.js';
-import type { Entrees } from './scoring.types.js';
+import type { Entrees, Parametres } from './scoring.types.js';
 
 const toutVide: Entrees = {
   chiffreAffaires: null,
@@ -148,6 +148,18 @@ describe('calculerScore', () => {
     expect(fiabilite({ ...toutCorrespond, effectif: null })).toBe('élevée');
     expect(fiabilite({ ...toutVide, region: 'Grand Est', resultatNet: 1 })).toBe('faible');
     expect(fiabilite({ ...toutVide, chiffreAffaires: 1000000, effectif: 10 })).toBe('moyenne');
+  });
+
+  it("garde le même ordre de critères quel que soit l'ordre des paramètres", () => {
+    const inverses = {
+      ...parametresParDefaut,
+      criteres: Object.fromEntries(
+        Object.entries(parametresParDefaut.criteres).reverse(),
+      ) as Parametres['criteres'],
+    };
+    const ordre = (p: Parametres) =>
+      calculerScore(toutCorrespond, p).criteres.map((c) => c.critere);
+    expect(ordre(inverses)).toEqual(ordre(parametresParDefaut));
   });
 
   it('utilise les poids et seuils reçus, sans valeur codée en dur', () => {
